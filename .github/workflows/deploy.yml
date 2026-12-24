@@ -48,17 +48,14 @@ jobs:
       - name: 安装 CloudBase CLI
         run: npm install -g @cloudbase/cli@3.10.1
 
-      - name: 登录云开发
-        env:
-          TENCENTCLOUD_SECRETID: ${{ secrets.TENCENTCLOUD_SECRETID }}
-          TENCENTCLOUD_SECRETKEY: ${{ secrets.TENCENTCLOUD_SECRETKEY }}
-        run: tcb login --apiKeyId "$TENCENTCLOUD_SECRETID" --apiKey "$TENCENTCLOUD_SECRETKEY"
-
       - name: 部署仓库根目录到静态托管
         env:
           CLOUD_ENV_ID: ${{ secrets.CLOUD_ENV_ID }}
+          TENCENTCLOUD_SECRETID: ${{ secrets.TENCENTCLOUD_SECRETID }}
+          TENCENTCLOUD_SECRETKEY: ${{ secrets.TENCENTCLOUD_SECRETKEY }}
         run: |
           tcb hosting deploy . -e "$CLOUD_ENV_ID" \
             --ignore ".git/**,.github/**,docs/**,README.md" \
             --concurrency 10 \
-            --retry-count 3
+            --retry-count 3 \
+            --verbose
