@@ -1,0 +1,64 @@
+name: 部署到云开发静态托管
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cloudbase-hosting
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 检查必需 Secret
+        env:
+          CLOUD_ENV_ID: ${{ secrets.CLOUD_ENV_ID }}
+          TENCENTCLOUD_SECRETID: ${{ secrets.TENCENTCLOUD_SECRETID }}
+          TENCENTCLOUD_SECRETKEY: ${{ secrets.TENCENTCLOUD_SECRETKEY }}
+        run: |
+          missing=0
+          for name in CLOUD_ENV_ID TENCENTCLOUD_SECRETID TENCENTCLOUD_SECRETKEY; do
+            if [ -z "${!name}" ]; then
+              echo "::error::缺少仓库 Secret：$name（仓库 Settings → Secrets and variables → Actions）"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "三个 Secret 必须全部配置，否则不执行部署。"
+            exit 1
+          fi
+          echo "Secret 检查通过，目标环境：$CLOUD_ENV_ID"
+
+      - name: 安装 CloudBase CLI
+        run: npm install -g @cloudbase/cli@3.10.1
+
+      - name: 登录云开发
+        env:
+          TENCENTCLOUD_SECRETID: ${{ secrets.TENCENTCLOUD_SECRETID }}
+          TENCENTCLOUD_SECRETKEY: ${{ secrets.TENCENTCLOUD_SECRETKEY }}
+        run: tcb login --apiKeyId "$TENCENTCLOUD_SECRETID" --apiKey "$TENCENTCLOUD_SECRETKEY"
+
+      - name: 部署仓库根目录到静态托管
+        env:
+          CLOUD_ENV_ID: ${{ secrets.CLOUD_ENV_ID }}
+        run: |
+          tcb hosting deploy . -e "$CLOUD_ENV_ID" \
+            --ignore ".git/**,.github/**,docs/**,README.md" \
+            --concurrency 10 \
+            --retry-count 3

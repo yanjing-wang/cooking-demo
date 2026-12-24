@@ -1,0 +1,26 @@
+{
+  "name": "做菜复盘 · 奶油毛线小厨房",
+  "short_name": "做菜记",
+  "description": "做饭时用输入法语音记关键点，下次照着成功的那次再做一遍。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#FBF1DE",
+  "background_color": "#FFF9EE",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
