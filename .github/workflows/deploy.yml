@@ -61,6 +61,7 @@ jobs:
           TENCENTCLOUD_SECRETKEY: ${{ secrets.TENCENTCLOUD_SECRETKEY }}
         run: |
           tcb hosting deploy dist -e "$CLOUD_ENV_ID" \
-            --concurrency 10 \
-            --retry-count 3 \
+            --concurrency 1 \
+            --retry-count 5 \
+            --retry-interval 5000 \
             --verbose
