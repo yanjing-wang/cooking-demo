@@ -45,17 +45,22 @@ jobs:
           fi
           echo "Secret 检查通过，目标环境：$CLOUD_ENV_ID"
 
+      - name: 准备部署目录
+        run: |
+          mkdir -p dist
+          cp -r index.html css js sw.js manifest.webmanifest assets icons dist/
+          find dist -type f | sort
+
       - name: 安装 CloudBase CLI
         run: npm install -g @cloudbase/cli@3.10.1
 
-      - name: 部署仓库根目录到静态托管
+      - name: 部署 dist 到静态托管
         env:
           CLOUD_ENV_ID: ${{ secrets.CLOUD_ENV_ID }}
           TENCENTCLOUD_SECRETID: ${{ secrets.TENCENTCLOUD_SECRETID }}
           TENCENTCLOUD_SECRETKEY: ${{ secrets.TENCENTCLOUD_SECRETKEY }}
         run: |
-          tcb hosting deploy . -e "$CLOUD_ENV_ID" \
-            --ignore ".git/**,.github/**,docs/**,README.md" \
+          tcb hosting deploy dist -e "$CLOUD_ENV_ID" \
             --concurrency 10 \
             --retry-count 3 \
             --verbose
