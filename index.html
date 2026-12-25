@@ -165,7 +165,12 @@
     <div class="form-body">
       <div class="field">
         <label class="field-label" for="w-name">菜名 <b>必填</b></label>
-        <input id="w-name" class="input" maxlength="30" placeholder="比如 蒜蓉粉丝扇贝" autocomplete="off">
+        <div class="input-voice">
+          <input id="w-name" class="input" maxlength="30" placeholder="比如 蒜蓉粉丝扇贝" autocomplete="off">
+          <button class="mic" data-voice="w-name" type="button" aria-label="语音输入菜名" title="用输入法语音输入">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.6 11a6.4 6.4 0 0012.8 0M12 17.4V21"/></svg>
+          </button>
+        </div>
         <div class="field-foot">
           <span class="err" id="w-name-err"></span>
           <span class="counter" id="w-name-count">0/30</span>
@@ -185,7 +190,13 @@
 
       <div class="field">
         <label class="field-label" for="w-note">备注 <span>选填</span></label>
-        <input id="w-note" class="input" maxlength="50" placeholder="比如 看评论说要先泡粉丝" autocomplete="off">
+        <div class="input-voice textarea-voice">
+          <textarea id="w-note" class="input textarea textarea-sm" maxlength="50" rows="2"
+                    placeholder="比如 看评论说要先泡粉丝"></textarea>
+          <button class="mic" data-voice="w-note" type="button" aria-label="语音输入备注" title="用输入法语音输入">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.6 11a6.4 6.4 0 0012.8 0M12 17.4V21"/></svg>
+          </button>
+        </div>
       </div>
 
       <p class="hint">存下来只是「想做」，不计入统计和评分；真的做完再点「去做」补齐做法。</p>
@@ -210,7 +221,7 @@
         <label class="field-label" for="f-name">菜名 <b>必填</b></label>
         <div class="input-voice">
           <input id="f-name" class="input" maxlength="30" placeholder="比如 番茄炒蛋" autocomplete="off">
-          <button class="mic" data-voice="f-name" type="button" aria-label="语音输入菜名" title="语音输入">
+          <button class="mic" data-voice="f-name" type="button" aria-label="语音输入菜名" title="用输入法语音输入">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.6 11a6.4 6.4 0 0012.8 0M12 17.4V21"/></svg>
           </button>
         </div>
@@ -237,7 +248,7 @@
         <div class="input-voice textarea-voice">
           <textarea id="f-points" class="input textarea" maxlength="1000" rows="5"
                     placeholder="一行一步，比如：&#10;牛腩冷水下锅焯 3 分钟&#10;番茄分两次下锅&#10;小火炖 40 分钟"></textarea>
-          <button class="mic" data-voice="f-points" data-multiline="1" type="button" aria-label="语音输入做法" title="语音输入">
+          <button class="mic" data-voice="f-points" type="button" aria-label="语音输入做法" title="用输入法语音输入">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.6 11a6.4 6.4 0 0012.8 0M12 17.4V21"/></svg>
           </button>
         </div>
@@ -245,9 +256,9 @@
           <span class="hint-sm">每行一步，保存后按 1、2、3 展示，空行忽略</span>
           <span class="counter" id="f-points-count">0/1000</span>
         </div>
-        <div class="voice-fix" id="voice-fix" hidden>
-          <p class="hint-sm" id="voice-fix-msg"></p>
-          <button class="btn btn-ghost" id="voice-fix-btn" type="button">改用键盘输入</button>
+        <div class="voice-tip" id="voice-tip" hidden>
+          <p class="hint-sm">点键盘上的麦克风说话，说完点收起键盘</p>
+          <button class="btn btn-ghost" id="voice-tip-ok" type="button">知道了</button>
         </div>
       </div>
 
@@ -271,9 +282,9 @@
       </div>
     </div>
 
-    <div class="form-actions">
-      <button class="btn btn-primary btn-block" id="btn-save" type="button">保存</button>
-      <button class="btn btn-danger-ghost btn-block" id="btn-delete-record" type="button" hidden>删除这条记录</button>
+    <div class="form-actions form-actions-row">
+      <button class="btn btn-ghost" id="btn-cancel-form" type="button">取消</button>
+      <button class="btn btn-primary" id="btn-save" type="button">保存</button>
     </div>
   </section>
 

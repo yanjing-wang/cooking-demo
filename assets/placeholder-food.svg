@@ -1,16 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="默认菜品占位图">
   <title>默认菜品占位图（1:1，用于 76px 圆角缩略图）</title>
-  <defs>
-    <filter id="ph-shadow" x="-40%" y="-140%" width="180%" height="380%">
-      <feGaussianBlur stdDeviation="2.4"/>
-    </filter>
-  </defs>
 
   <rect width="96" height="96" fill="#fffdfb"/>
 
-  <!-- 轻投影 -->
-  <ellipse cx="48.00" cy="79.57" rx="23.52" ry="2.58"
-           fill="#1f2328" opacity=".08" filter="url(#ph-shadow)"/>
+  <!-- 轻投影：两层低透明度椭圆代替滤镜，避免部分手机浏览器不渲染带 filter 的 SVG -->
+  <ellipse cx="48.00" cy="79.57" rx="23.52" ry="2.58" fill="#1f2328" opacity=".06"/>
+  <ellipse cx="48.00" cy="79.40" rx="16.60" ry="1.70" fill="#1f2328" opacity=".05"/>
 
   <!-- 热气 -->
   <g fill="none" stroke="#c6ced6" stroke-width="1.9" stroke-linecap="round">

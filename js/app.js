@@ -56,9 +56,7 @@
     joining: false,
     importing: false,
     unsub: null,
-    voice: null,
-    voiceBlocked: '',
-    voiceFixTarget: '',
+    formSnapshot: '',
     toastTimer: null,
     modalResolve: null
   };
@@ -449,6 +447,15 @@
       if (name) localStorage.setItem(AUTHOR_KEY, name);
       else localStorage.removeItem(AUTHOR_KEY);
     } catch (err) { /* ignore */ }
+  }
+
+  /* 能否删除：本地模式都行；云端模式库权限是「改本人数据」，
+     只能按自填的作者标记判断，标了别人名字的记录不给删除入口（老记录没标记就照旧给出，失败时有提示） */
+  function canDelete(r) {
+    if (Store.mode !== 'cloud') return true;
+    if (!r.author) return true;
+    var mine = getAuthor();
+    return !!mine && r.author === mine;
   }
 
   function joinRoom() {
@@ -1031,12 +1038,18 @@
       '<button class="btn btn-primary" id="detail-score" type="button">' +
         (meta ? '修改评分' : '饭后打分') + '</button>' +
       '<button class="btn btn-ghost" id="detail-edit" type="button">' + icon('edit', '#3f464e') + ' 编辑</button>' +
-      '</div>' +
-      '<button class="detail-del" id="detail-delete" type="button">删除这条记录</button>';
+      '</div>';
+    /* 删除只放在详情页；云端模式不用本人的记录不给入口（库权限是「改本人数据」，点了必失败） */
+    if (canDelete(r)) {
+      html += '<button class="detail-del" id="detail-delete" type="button">删除这道菜</button>';
+    } else if (r.author) {
+      html += '<p class="detail-del-note">这条是「' + esc(r.author) + '」记的，只有本人能删</p>';
+    }
 
     $('#detail-body').innerHTML = html;
     $('#detail-edit').addEventListener('click', function () { openForm(r.id); });
-    $('#detail-delete').addEventListener('click', function () { confirmDelete(r); });
+    var delBtn = $('#detail-delete');
+    if (delBtn) delBtn.addEventListener('click', function () { confirmDelete(r); });
     $('#detail-score').addEventListener('click', function () { openScoreSheet(r.id); });
     var inlineScore = $('#detail-body .score.todo');
     if (inlineScore) inlineScore.addEventListener('click', function () { openScoreSheet(r.id); });
@@ -1085,118 +1098,34 @@
     });
   }
 
-  /* ================= 语音转文字（浏览器内置，零成本） ================= */
-  var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  /* 识别失败原因 → 用户能照着做的提示；network / service-not-allowed 多为国内访问不到识别服务 */
-  var VOICE_ERROR = {
-    network: '连不上浏览器的语音识别服务（国内网络常见），请改用输入法的语音转文字',
-    'service-not-allowed': '当前浏览器不给用语音识别服务，请改用输入法的语音转文字',
-    'language-not-supported': '当前浏览器不支持中文语音识别，请改用输入法的语音转文字',
-    'not-allowed': '麦克风权限被拒绝，请到浏览器设置里允许麦克风，或改用输入法的语音转文字',
-    'audio-capture': '没检测到麦克风，可能被别的应用占用了，请检查后再试，或用输入法的语音转文字',
-    'no-speech': '没听清，再点麦克风说一次',
-    'bad-grammar': '没听清，再点麦克风说一次'
-  };
-  /* 这些原因重试也没用：记住后直接给替代方案，不让用户反复点 */
-  var VOICE_STUCK = {
-    network: 1,
-    'service-not-allowed': 1,
-    'language-not-supported': 1,
-    'not-allowed': 1,
-    'audio-capture': 1
-  };
+  /* ================= 语音入口：交给输入法自带的语音键（iOS / Android 都走这条） ================= */
+  var VOICE_TIP_KEY = 'cooking-voice-tip';
 
-  function stopVoice() {
-    if (state.voice) {
-      try { state.voice.stop(); } catch (err) { /* ignore */ }
-      state.voice = null;
-    }
-    $$('.mic.rec').forEach(function (b) { b.classList.remove('rec'); });
+  function voiceTipSeen() {
+    try { return localStorage.getItem(VOICE_TIP_KEY) === '1'; } catch (err) { return true; }
   }
 
-  function hideVoiceFix() {
-    var box = $('#voice-fix');
-    if (box) box.hidden = true;
+  function closeVoiceTip() {
+    var tip = $('#voice-tip');
+    if (tip) tip.hidden = true;
+    try { localStorage.setItem(VOICE_TIP_KEY, '1'); } catch (err) { /* ignore */ }
   }
 
-  /* 语音不可用时：讲清原因 + 焦点落回输入框 + 露出「改用键盘输入」 */
-  function showVoiceFix(msg, target) {
-    var box = $('#voice-fix');
-    state.voiceFixTarget = (target && target.id) || 'f-points';
-    if (box) {
-      $('#voice-fix-msg').textContent = msg;
-      box.hidden = false;
-      if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest' });
-    }
-    if (target && target.focus) target.focus();
-  }
-
-  function voiceFail(target, err) {
-    var msg = VOICE_ERROR[err] || '语音识别失败了，改用输入法的语音转文字';
-    if (VOICE_STUCK[err]) state.voiceBlocked = err;
-    toast(msg);
-    showVoiceFix(msg, target);
-  }
-
-  function startVoice(btn) {
+  /* 点麦克风：聚焦对应输入框（键盘随之弹出、光标落在末尾），第一次顺带说明怎么用 */
+  function focusVoiceField(btn) {
     var target = document.getElementById(btn.dataset.voice);
     if (!target) return;
-    if (!SpeechRec) {
-      var noSupport = '这个浏览器不支持语音识别，请改用输入法的语音转文字';
-      toast(noSupport);
-      showVoiceFix(noSupport, target);
-      return;
+    target.focus();
+    if (target.setSelectionRange) {
+      try { target.setSelectionRange(target.value.length, target.value.length); } catch (err) { /* ignore */ }
     }
-    if (state.voiceBlocked) {
-      var last = VOICE_ERROR[state.voiceBlocked] || '当前语音识别不可用，请改用输入法的语音转文字';
-      toast(last);
-      showVoiceFix(last, target);
-      return;
-    }
-    if (state.voice) { stopVoice(); return; }
-    var rec;
-    try {
-      rec = new SpeechRec();
-    } catch (err) {
-      voiceFail(target, 'service-not-allowed');
-      return;
-    }
-    var multiline = btn.dataset.multiline === '1';
-    var base = target.value;
-    rec.lang = 'zh-CN';
-    rec.interimResults = false;
-    rec.continuous = false;
-    rec.maxAlternatives = 1;
-    rec.onresult = function (ev) {
-      var text = '';
-      for (var i = 0; i < ev.results.length; i += 1) text += ev.results[i][0].transcript;
-      text = text.trim();
-      if (!text) {
-        voiceFail(target, 'no-speech');
-        return;
-      }
-      hideVoiceFix();
-      target.value = base + (base && multiline ? '\n' : '') + text;
-      base = target.value;
-      target.dispatchEvent(new Event('input', { bubbles: true }));
-      toast('已转成文字，检查一下再保存');
-    };
-    rec.onerror = function (ev) {
-      var err = (ev && ev.error) || '';
-      stopVoice();
-      if (err === 'aborted') return;
-      voiceFail(target, err);
-    };
-    rec.onend = function () { stopVoice(); };
-    state.voice = rec;
-    btn.classList.add('rec');
-    toast('正在听，请说话…');
-    try {
-      rec.start();
-    } catch (err) {
-      stopVoice();
-      voiceFail(target, 'service-not-allowed');
-    }
+    if (target.scrollIntoView) target.scrollIntoView({ block: 'center' });
+
+    var tip = $('#voice-tip');
+    var field = btn.closest('.field');
+    if (!tip || !field || voiceTipSeen()) return;
+    if (tip.parentNode !== field) field.appendChild(tip);
+    tip.hidden = false;
   }
 
   /* ================= 表单 ================= */
@@ -1218,8 +1147,6 @@
     state.existingPhotoUrl = r && r.photoUrl ? r.photoUrl : null;
     if (state.photoPreview) { URL.revokeObjectURL(state.photoPreview); }
     state.photoPreview = null;
-    state.voiceBlocked = '';
-    hideVoiceFix();
 
     $('#form-title').textContent = r ? '编辑记录' : '记一道菜';
     $('#f-name').value = r ? r.name : (wish ? wish.name : '');
@@ -1229,13 +1156,44 @@
     $('#f-date').max = todayStr();
     $('#f-name-err').textContent = '';
     $('#f-link-err').textContent = '';
-    $('#btn-delete-record').hidden = !r;
 
     updateCounters();
     renderCategoryPick();
     renderTimePick();
     renderPhotoBox();
+    state.formSnapshot = formSignature();
     go('form');
+  }
+
+  /* 编辑页「取消」：有未保存改动先确认，没改动直接走；回详情页（新建时按原返回逻辑回列表） */
+  function formSignature() {
+    return [
+      $('#f-name').value,
+      $('#f-link').value,
+      state.formCategory,
+      state.formTime,
+      $('#f-points').value,
+      $('#f-date').value,
+      state.photoBlob ? 'photo-new'
+        : (state.photoRemoved ? 'photo-none'
+          : (state.existingPhotoFileId || state.existingPhotoData ? 'photo-old' : 'photo-empty'))
+    ].join('|');
+  }
+
+  function leaveForm() {
+    if (state.editingId) { openDetail(state.editingId); return; }
+    showList({ replace: true });
+  }
+
+  function cancelForm() {
+    if (formSignature() === state.formSnapshot) { leaveForm(); return; }
+    confirmDialog({
+      title: '改动还没保存',
+      text: '确定离开？刚才改的内容会丢掉。',
+      ok: '离开',
+      cancel: '继续编辑',
+      danger: true
+    }).then(function (ok) { if (ok) leaveForm(); });
   }
 
   function updateCounters() {
@@ -1493,8 +1451,8 @@
 
   function confirmDelete(record) {
     confirmDialog({
-      title: '删除这条记录？',
-      text: '删除后不可恢复，确认删除？',
+      title: '删除这道菜？',
+      text: '删除后不可恢复，这条记录的菜名、做法和照片会一起删掉。',
       ok: '确认删除',
       danger: true
     }).then(function (ok) {
@@ -1967,7 +1925,7 @@
       if (ev.key === 'Enter') submitCode();
     });
 
-    $('#form-back').addEventListener('click', goBack);
+    $('#form-back').addEventListener('click', cancelForm);
     $('#detail-back').addEventListener('click', goBack);
     $('#stats-back').addEventListener('click', goBack);
 
@@ -1989,14 +1947,11 @@
       state.formTime = state.formTime === b.dataset.ftime ? '' : b.dataset.ftime;
       renderTimePick();
     });
-    $('#screen-form').addEventListener('click', function (ev) {
+    /* 语音入口：记一道菜与想吃两个表单共用同一套「聚焦输入框 + 一次性引导」 */
+    document.addEventListener('click', function (ev) {
       var mic = ev.target.closest('.mic');
-      if (mic) { startVoice(mic); return; }
-      if (ev.target.closest('#voice-fix-btn')) {
-        var target = document.getElementById(state.voiceFixTarget || 'f-points');
-        hideVoiceFix();
-        if (target && target.focus) target.focus();
-      }
+      if (mic) { focusVoiceField(mic); return; }
+      if (ev.target.closest('#voice-tip-ok')) closeVoiceTip();
     });
 
     $('#score-pick').addEventListener('click', function (ev) {
@@ -2007,11 +1962,7 @@
     $('#score-mask').addEventListener('click', closeScoreSheet);
 
     $('#btn-save').addEventListener('click', saveRecord);
-    $('#btn-delete-record').addEventListener('click', function () {
-      if (!state.editingId) return;
-      var rec = state.records.filter(function (r) { return r.id === state.editingId; })[0];
-      if (rec) confirmDelete(rec);
-    });
+    $('#btn-cancel-form').addEventListener('click', cancelForm);
 
     $('#photo-box').addEventListener('click', function (ev) {
       var b = ev.target.closest('button[data-act]');

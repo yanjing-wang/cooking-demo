@@ -295,6 +295,7 @@ a { color: var(--accent-deep); }
 .input::placeholder { color: #a9aeb6; font-size: 13.5px; }
 .input:focus { background: #fff; border-color: #f6c3ab; box-shadow: 0 0 0 3px rgba(255, 122, 69, .12); }
 .textarea { height: auto; min-height: 118px; padding: 12px 13px; font-size: 14.5px; line-height: 1.75; resize: vertical; }
+.textarea-sm { min-height: 64px; }
 .input-date { display: block; }
 
 /* 带语音按钮的输入框（菜名 / 做法） */
@@ -315,11 +316,6 @@ a { color: var(--accent-deep); }
   transition: background .15s ease, color .15s ease;
 }
 .mic svg { display: block; }
-.mic.rec { background: var(--accent); color: #fff; animation: mic-pulse 1.1s ease-in-out infinite; }
-@keyframes mic-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 122, 69, .45); }
-  50% { box-shadow: 0 0 0 5px rgba(255, 122, 69, .12); }
-}
 
 /* 分类：预设单选 */
 .cat-pick { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -717,8 +713,8 @@ button.score { font-family: inherit; }
 .field-foot .err { flex: 1; }
 .field-foot .counter { flex: 0 0 auto; }
 
-/* 语音不可用时的兜底：只在失败后出现，正常态不占位、不改原有视觉 */
-.voice-fix {
+/* 语音入口的键盘引导：在文档流里，正常态不占位，展开时也不会盖住输入框 */
+.voice-tip {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -728,8 +724,8 @@ button.score { font-family: inherit; }
   border-radius: var(--r-field);
   background: var(--field);
 }
-.voice-fix .hint-sm { flex: 1; }
-.voice-fix .btn { flex: 0 0 auto; height: 32px; padding: 0 12px; font-size: 12.5px; background: #fff; }
+.voice-tip .hint-sm { flex: 1; }
+.voice-tip .btn { flex: 0 0 auto; height: 32px; padding: 0 12px; font-size: 12.5px; background: #fff; }
 
 .rating-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .rp {
@@ -796,6 +792,10 @@ button.score { font-family: inherit; }
   border-top: 1px solid var(--hair);
 }
 .form-actions .btn-primary { height: 48px; font-size: 15px; }
+/* 记一道菜：左取消、右保存，同排 */
+.form-actions-row { flex-direction: row; align-items: center; gap: 10px; }
+.form-actions-row #btn-cancel-form { flex: 0 0 92px; height: 48px; font-size: 15px; }
+.form-actions-row .btn-primary { flex: 1; }
 
 /* ============ 详情 ============ */
 .detail-body { padding: 16px 18px 36px; }
@@ -911,6 +911,12 @@ button.score { font-family: inherit; }
   padding: 10px 0;
   font-size: 12px;
   color: #b07b6b;
+  text-align: center;
+}
+.detail-del-note {
+  margin-top: 14px;
+  font-size: 11.5px;
+  color: var(--hint);
   text-align: center;
 }
 
