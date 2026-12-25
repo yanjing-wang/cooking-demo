@@ -717,6 +717,20 @@ button.score { font-family: inherit; }
 .field-foot .err { flex: 1; }
 .field-foot .counter { flex: 0 0 auto; }
 
+/* 语音不可用时的兜底：只在失败后出现，正常态不占位、不改原有视觉 */
+.voice-fix {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 8px 10px 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-field);
+  background: var(--field);
+}
+.voice-fix .hint-sm { flex: 1; }
+.voice-fix .btn { flex: 0 0 auto; height: 32px; padding: 0 12px; font-size: 12.5px; background: #fff; }
+
 .rating-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .rp {
   display: flex;

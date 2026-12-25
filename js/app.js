@@ -57,6 +57,8 @@
     importing: false,
     unsub: null,
     voice: null,
+    voiceBlocked: '',
+    voiceFixTarget: '',
     toastTimer: null,
     modalResolve: null
   };
@@ -1085,6 +1087,24 @@
 
   /* ================= 语音转文字（浏览器内置，零成本） ================= */
   var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  /* 识别失败原因 → 用户能照着做的提示；network / service-not-allowed 多为国内访问不到识别服务 */
+  var VOICE_ERROR = {
+    network: '连不上浏览器的语音识别服务（国内网络常见），请改用输入法的语音转文字',
+    'service-not-allowed': '当前浏览器不给用语音识别服务，请改用输入法的语音转文字',
+    'language-not-supported': '当前浏览器不支持中文语音识别，请改用输入法的语音转文字',
+    'not-allowed': '麦克风权限被拒绝，请到浏览器设置里允许麦克风，或改用输入法的语音转文字',
+    'audio-capture': '没检测到麦克风，可能被别的应用占用了，请检查后再试，或用输入法的语音转文字',
+    'no-speech': '没听清，再点麦克风说一次',
+    'bad-grammar': '没听清，再点麦克风说一次'
+  };
+  /* 这些原因重试也没用：记住后直接给替代方案，不让用户反复点 */
+  var VOICE_STUCK = {
+    network: 1,
+    'service-not-allowed': 1,
+    'language-not-supported': 1,
+    'not-allowed': 1,
+    'audio-capture': 1
+  };
 
   function stopVoice() {
     if (state.voice) {
@@ -1094,15 +1114,53 @@
     $$('.mic.rec').forEach(function (b) { b.classList.remove('rec'); });
   }
 
+  function hideVoiceFix() {
+    var box = $('#voice-fix');
+    if (box) box.hidden = true;
+  }
+
+  /* 语音不可用时：讲清原因 + 焦点落回输入框 + 露出「改用键盘输入」 */
+  function showVoiceFix(msg, target) {
+    var box = $('#voice-fix');
+    state.voiceFixTarget = (target && target.id) || 'f-points';
+    if (box) {
+      $('#voice-fix-msg').textContent = msg;
+      box.hidden = false;
+      if (box.scrollIntoView) box.scrollIntoView({ block: 'nearest' });
+    }
+    if (target && target.focus) target.focus();
+  }
+
+  function voiceFail(target, err) {
+    var msg = VOICE_ERROR[err] || '语音识别失败了，改用输入法的语音转文字';
+    if (VOICE_STUCK[err]) state.voiceBlocked = err;
+    toast(msg);
+    showVoiceFix(msg, target);
+  }
+
   function startVoice(btn) {
     var target = document.getElementById(btn.dataset.voice);
     if (!target) return;
     if (!SpeechRec) {
-      toast('这个浏览器不支持语音识别，点键盘上的麦克风键说更稳');
+      var noSupport = '这个浏览器不支持语音识别，请改用输入法的语音转文字';
+      toast(noSupport);
+      showVoiceFix(noSupport, target);
+      return;
+    }
+    if (state.voiceBlocked) {
+      var last = VOICE_ERROR[state.voiceBlocked] || '当前语音识别不可用，请改用输入法的语音转文字';
+      toast(last);
+      showVoiceFix(last, target);
       return;
     }
     if (state.voice) { stopVoice(); return; }
-    var rec = new SpeechRec();
+    var rec;
+    try {
+      rec = new SpeechRec();
+    } catch (err) {
+      voiceFail(target, 'service-not-allowed');
+      return;
+    }
     var multiline = btn.dataset.multiline === '1';
     var base = target.value;
     rec.lang = 'zh-CN';
@@ -1113,16 +1171,21 @@
       var text = '';
       for (var i = 0; i < ev.results.length; i += 1) text += ev.results[i][0].transcript;
       text = text.trim();
-      if (!text) return;
+      if (!text) {
+        voiceFail(target, 'no-speech');
+        return;
+      }
+      hideVoiceFix();
       target.value = base + (base && multiline ? '\n' : '') + text;
       base = target.value;
       target.dispatchEvent(new Event('input', { bubbles: true }));
       toast('已转成文字，检查一下再保存');
     };
     rec.onerror = function (ev) {
+      var err = (ev && ev.error) || '';
       stopVoice();
-      if (ev && ev.error === 'not-allowed') toast('没有麦克风权限，允许后再试，或用输入法语音键');
-      else toast('没听清，再点麦克风说一次');
+      if (err === 'aborted') return;
+      voiceFail(target, err);
     };
     rec.onend = function () { stopVoice(); };
     state.voice = rec;
@@ -1132,7 +1195,7 @@
       rec.start();
     } catch (err) {
       stopVoice();
-      toast('语音识别启动失败，用输入法的语音键试试');
+      voiceFail(target, 'service-not-allowed');
     }
   }
 
@@ -1155,6 +1218,8 @@
     state.existingPhotoUrl = r && r.photoUrl ? r.photoUrl : null;
     if (state.photoPreview) { URL.revokeObjectURL(state.photoPreview); }
     state.photoPreview = null;
+    state.voiceBlocked = '';
+    hideVoiceFix();
 
     $('#form-title').textContent = r ? '编辑记录' : '记一道菜';
     $('#f-name').value = r ? r.name : (wish ? wish.name : '');
@@ -1926,7 +1991,12 @@
     });
     $('#screen-form').addEventListener('click', function (ev) {
       var mic = ev.target.closest('.mic');
-      if (mic) startVoice(mic);
+      if (mic) { startVoice(mic); return; }
+      if (ev.target.closest('#voice-fix-btn')) {
+        var target = document.getElementById(state.voiceFixTarget || 'f-points');
+        hideVoiceFix();
+        if (target && target.focus) target.focus();
+      }
     });
 
     $('#score-pick').addEventListener('click', function (ev) {
