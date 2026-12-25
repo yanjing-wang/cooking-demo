@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/app.css?v=24">
 </head>
 <body>
 <div class="app" id="app">
@@ -75,6 +75,14 @@
         <div class="brand">
           <span class="brand-mark">食</span>
           <span class="brand-name">咕嘟小厨房</span>
+          <svg class="brand-doodle" width="30" height="20" viewBox="0 0 40 30" fill="none" aria-hidden="true">
+            <path d="M9 13c-.5.9-.7 1.7-.7 2.6v4.2c0 3 2.6 5.2 5.8 5.2h6.2c3.2 0 5.8-2.2 5.8-5.2v-4.2c0-.9-.2-1.7-.7-2.6" stroke="#cf9a76" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M6 13.2c3.4-.7 7-1 10.6-1h3.2c3.6 0 7.2.3 10.6 1" stroke="#cf9a76" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M16 9.6c-1.7-1.5 1.7-2.9-.2-4.6" stroke="#e3b391" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M23 9.6c-1.7-1.5 1.7-2.9-.2-4.6" stroke="#e3b391" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M31 20c1.6-1.2 3.4-1.4 4.8-.6" stroke="#7fa06e" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="33.4" cy="14.6" r="2.1" fill="#fff6f0" stroke="#dfa06b" stroke-width="1.1"/>
+          </svg>
         </div>
         <button class="mode-chip" id="mode-chip" type="button">本地演示</button>
       </div>
@@ -102,7 +110,7 @@
     </header>
 
     <div class="sec">
-      <div class="l" id="section-title">最近的菜</div>
+      <div class="l" id="section-title">我的菜谱</div>
       <div class="r"><span id="sort-note">按日期</span><span id="sec-count"></span></div>
     </div>
 
@@ -122,6 +130,14 @@
         <div class="brand">
           <span class="brand-mark">食</span>
           <span class="brand-name">咕嘟小厨房</span>
+          <svg class="brand-doodle" width="30" height="20" viewBox="0 0 40 30" fill="none" aria-hidden="true">
+            <path d="M9 13c-.5.9-.7 1.7-.7 2.6v4.2c0 3 2.6 5.2 5.8 5.2h6.2c3.2 0 5.8-2.2 5.8-5.2v-4.2c0-.9-.2-1.7-.7-2.6" stroke="#cf9a76" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M6 13.2c3.4-.7 7-1 10.6-1h3.2c3.6 0 7.2.3 10.6 1" stroke="#cf9a76" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M16 9.6c-1.7-1.5 1.7-2.9-.2-4.6" stroke="#e3b391" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M23 9.6c-1.7-1.5 1.7-2.9-.2-4.6" stroke="#e3b391" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M31 20c1.6-1.2 3.4-1.4 4.8-.6" stroke="#7fa06e" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="33.4" cy="14.6" r="2.1" fill="#fff6f0" stroke="#dfa06b" stroke-width="1.1"/>
+          </svg>
         </div>
         <button class="id-chip" id="wish-id" type="button" aria-label="我的想吃口令">
           <span class="id-chip-ic" id="ic-wish-id"></span>
@@ -200,11 +216,12 @@
       </div>
 
       <p class="hint">存下来只是「想做」，不计入统计和评分；真的做完再点「去做」补齐做法。</p>
+      <button class="detail-del" id="btn-delete-wish" type="button" hidden>删除这条想吃</button>
     </div>
 
-    <div class="form-actions">
-      <button class="btn btn-primary btn-block" id="btn-save-wish" type="button">加入想吃</button>
-      <button class="btn btn-danger-ghost btn-block" id="btn-delete-wish" type="button" hidden>删除这条想吃</button>
+    <div class="form-actions form-actions-row">
+      <button class="btn btn-ghost" id="btn-cancel-wish" type="button">取消</button>
+      <button class="btn btn-primary" id="btn-save-wish" type="button">加入想吃</button>
     </div>
   </section>
 
@@ -292,7 +309,7 @@
   <section class="screen" id="screen-detail">
     <header class="page-head">
       <button class="icon-btn back" id="detail-back" type="button" aria-label="返回"></button>
-      <h2>菜谱详情</h2>
+      <h2>这道菜</h2>
       <span class="page-head-right"></span>
     </header>
     <div class="detail-body" id="detail-body"></div>
@@ -305,6 +322,14 @@
         <div class="brand">
           <span class="brand-mark">食</span>
           <span class="brand-name">咕嘟小厨房</span>
+          <svg class="brand-doodle" width="30" height="20" viewBox="0 0 40 30" fill="none" aria-hidden="true">
+            <path d="M9 13c-.5.9-.7 1.7-.7 2.6v4.2c0 3 2.6 5.2 5.8 5.2h6.2c3.2 0 5.8-2.2 5.8-5.2v-4.2c0-.9-.2-1.7-.7-2.6" stroke="#cf9a76" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M6 13.2c3.4-.7 7-1 10.6-1h3.2c3.6 0 7.2.3 10.6 1" stroke="#cf9a76" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M16 9.6c-1.7-1.5 1.7-2.9-.2-4.6" stroke="#e3b391" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M23 9.6c-1.7-1.5 1.7-2.9-.2-4.6" stroke="#e3b391" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M31 20c1.6-1.2 3.4-1.4 4.8-.6" stroke="#7fa06e" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="33.4" cy="14.6" r="2.1" fill="#fff6f0" stroke="#dfa06b" stroke-width="1.1"/>
+          </svg>
         </div>
         <span class="hdr-note" id="mine-date"></span>
       </div>
@@ -320,7 +345,7 @@
     <header class="page-head">
       <button class="icon-btn back" id="stats-back" type="button" aria-label="返回"></button>
       <h2>统计</h2>
-      <span class="page-head-right" id="stats-period">本月</span>
+      <span class="page-head-right"></span>
     </header>
     <div class="stat-wrap" id="stats-body"></div>
   </section>
@@ -408,8 +433,8 @@
   </div>
 </div>
 
-<script src="js/config.js"></script>
-<script src="js/store.js"></script>
-<script src="js/app.js"></script>
+<script src="js/config.js?v=24"></script>
+<script src="js/store.js?v=24"></script>
+<script src="js/app.js?v=24"></script>
 </body>
 </html>

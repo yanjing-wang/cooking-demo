@@ -57,6 +57,8 @@
     importing: false,
     unsub: null,
     formSnapshot: '',
+    formReturn: null,
+    wishSnapshot: '',
     toastTimer: null,
     modalResolve: null
   };
@@ -724,15 +726,20 @@
         $('#empty-title').textContent = '没有符合条件的记录';
         $('#empty-sub').textContent = '换个筛选条件，或点「清除」看全部';
       }
-      $('#section-title').textContent = '最近的菜';
+      $('#section-title').textContent = listTitle();
       $('#sec-count').textContent = '';
       return;
     }
 
     emptyEl.hidden = true;
     listEl.innerHTML = list.map(function (r) { return cardHTML(r); }).join('');
-    $('#section-title').textContent = state.query.trim() ? '搜「' + state.query.trim() + '」' : '最近的菜';
+    $('#section-title').textContent = listTitle();
     $('#sec-count').textContent = list.length + ' 条';
+  }
+
+  /* 列表小标题：没有条件时是「我的菜谱」，搜索或筛选生效时是「筛选结果」 */
+  function listTitle() {
+    return (state.query.trim() || filterCount()) ? '筛选结果' : '我的菜谱';
   }
 
   function shortLink(url) {
@@ -802,10 +809,11 @@
     listEl.innerHTML = list.map(wishCardHTML).join('');
   }
 
-  function showWish() {
+  function showWish(opts) {
+    var replace = !!(opts && opts.replace);
     ensureWishOwner().then(function (owner) {
       renderWishList();
-      go('wish');
+      go('wish', { replace: replace });
       if (!owner) openCodeDialog('set');
     });
   }
@@ -880,8 +888,32 @@
     $('#w-name-count').textContent = String(($('#w-name').value || '').length) + '/30';
     $('#btn-delete-wish').hidden = !w;
     renderWishCategory();
+    $('#btn-save-wish').textContent = '加入想吃';
+    state.wishSnapshot = wishSignature();
     go('wish-form');
     if (!w) setTimeout(function () { $('#w-name').focus(); }, 150);
+  }
+
+  /* 想吃表单的未保存判断 + 离开：回想吃页（tab 停在想吃） */
+  function wishSignature() {
+    return [$('#w-name').value, $('#w-link').value, $('#w-note').value, state.wishFormCategory].join('|');
+  }
+
+  /* 离开想吃表单：同样不把表单层留在历史栈里 */
+  function leaveWishForm() {
+    if (history.state && history.state.view === 'wish-form') { history.back(); return; }
+    showWish({ replace: true });
+  }
+
+  function cancelWishForm() {
+    if (wishSignature() === state.wishSnapshot) { leaveWishForm(); return; }
+    confirmDialog({
+      title: '改动还没保存',
+      text: '确定离开？刚才改的内容会丢掉。',
+      ok: '离开',
+      cancel: '继续编辑',
+      danger: true
+    }).then(function (ok) { if (ok) leaveWishForm(); });
   }
 
   function saveWish() {
@@ -943,7 +975,7 @@
       btn.textContent = '加入想吃';
       state.wishEditingId = null;
       toast(linkInvalid ? '链接格式不对，已按留空保存' : '已加入想吃');
-      showWish();
+      showWish({ replace: true });
       loadRecords();
     }).catch(function (err) {
       console.error(err);
@@ -968,7 +1000,7 @@
       Store.remove(state.room, id).then(function () {
         state.wishEditingId = null;
         toast('已删除');
-        showWish();
+        showWish({ replace: true });
         loadRecords();
       }).catch(function (err) {
         console.error(err);
@@ -1055,12 +1087,12 @@
     if (inlineScore) inlineScore.addEventListener('click', function () { openScoreSheet(r.id); });
   }
 
-  function openDetail(id) {
+  function openDetail(id, opts) {
     state.detailId = id;
     var rec = state.records.filter(function (r) { return r.id === id; })[0];
     if (!rec) return;
     renderDetail();
-    go('detail');
+    go('detail', { replace: !!(opts && opts.replace) });
   }
 
   /* ================= 饭后打分 ================= */
@@ -1136,6 +1168,9 @@
     state.editingId = r ? r.id : null;
     state.detailId = r ? r.id : state.detailId;
     state.wishSourceId = wish ? wish.id : null;
+    /* 记录来源，取消/返回时按「从哪来回哪去」 */
+    state.formReturn = wish ? { view: 'wish' }
+      : (r ? { view: 'detail', id: r.id } : { view: 'list' });
     state.photoBlob = null;
     state.photoRemoved = false;
     state.photoBusy = false;
@@ -1148,7 +1183,7 @@
     if (state.photoPreview) { URL.revokeObjectURL(state.photoPreview); }
     state.photoPreview = null;
 
-    $('#form-title').textContent = r ? '编辑记录' : '记一道菜';
+    $('#form-title').textContent = r ? '编辑这道菜' : '记一道菜';
     $('#f-name').value = r ? r.name : (wish ? wish.name : '');
     $('#f-link').value = r ? (r.link || '') : (wish ? (wish.link || '') : '');
     $('#f-points').value = r ? (r.points || '') : '';
@@ -1180,8 +1215,13 @@
     ].join('|');
   }
 
+  /* 离开表单：回到来源页，并且不把表单这一层留在历史栈里
+     （否则从详情返回时会退回表单，取消→详情→返回→表单 来回出不去） */
   function leaveForm() {
-    if (state.editingId) { openDetail(state.editingId); return; }
+    if (history.state && history.state.view === 'form') { history.back(); return; }
+    var back = state.formReturn || { view: 'list' };
+    if (back.view === 'detail' && back.id) { openDetail(back.id, { replace: true }); return; }
+    if (back.view === 'wish') { showWish({ replace: true }); return; }
     showList({ replace: true });
   }
 
@@ -1553,10 +1593,10 @@
       '<div class="stat-label">本月做了</div>',
       '<div class="stat-big"><span class="n">' + s.total + '</span><span class="u">道菜</span></div>',
       stack,
-      '<div class="sec" style="padding:24px 0 4px"><div class="l">最常做</div>' +
-        '<div class="r"><span>本月 ' + s.total + ' 道</span></div></div>',
+      '<div class="sec" style="padding:24px 0 4px"><div class="l">最常做</div></div>',
       catRows,
-      '<div class="sec" style="padding:24px 0 10px"><div class="l">待处理</div></div>',
+      '<div class="sec" style="padding:24px 0 10px"><div class="l">待处理</div>' +
+        '<div class="r"><span>不限本月</span></div></div>',
       todoHTML,
       '<p class="stat-note">只统计正式记录；「想吃」里还没做的菜不计入。</p>'
     ].join('');
@@ -1909,8 +1949,9 @@
       $('#w-link-err').textContent = '';
     });
     $('#btn-save-wish').addEventListener('click', saveWish);
+    $('#btn-cancel-wish').addEventListener('click', cancelWishForm);
     $('#btn-delete-wish').addEventListener('click', deleteWish);
-    $('#wish-form-back').addEventListener('click', goBack);
+    $('#wish-form-back').addEventListener('click', cancelWishForm);
     $('#wish-id').addEventListener('click', function () {
       openCodeDialog(getStoredWishCode(state.room) ? 'switch' : 'set');
     });
@@ -1926,7 +1967,7 @@
     });
 
     $('#form-back').addEventListener('click', cancelForm);
-    $('#detail-back').addEventListener('click', goBack);
+    $('#detail-back').addEventListener('click', function () { showList({ replace: true }); });
     $('#stats-back').addEventListener('click', goBack);
 
     ['f-name', 'f-points'].forEach(function (id) {

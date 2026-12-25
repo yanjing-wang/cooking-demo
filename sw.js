@@ -1,12 +1,12 @@
 /* 咕嘟小厨房 PWA Service Worker：缓存应用外壳，断网时仍能打开页面 */
-var CACHE_NAME = 'cooking-review-v17';
+var CACHE_NAME = 'cooking-review-v24';
 var SHELL = [
   './',
   './index.html',
-  './css/app.css',
-  './js/config.js',
-  './js/store.js',
-  './js/app.js',
+  './css/app.css?v=24',
+  './js/config.js?v=24',
+  './js/store.js?v=24',
+  './js/app.js?v=24',
   './manifest.webmanifest',
   './assets/placeholder-food.svg',
   './assets/placeholder-food-wide.svg',

@@ -792,9 +792,9 @@ button.score { font-family: inherit; }
   border-top: 1px solid var(--hair);
 }
 .form-actions .btn-primary { height: 48px; font-size: 15px; }
-/* 记一道菜：左取消、右保存，同排 */
+/* 记一道菜 / 存一道想吃：左取消、右保存，同排 */
 .form-actions-row { flex-direction: row; align-items: center; gap: 10px; }
-.form-actions-row #btn-cancel-form { flex: 0 0 92px; height: 48px; font-size: 15px; }
+.form-actions-row .btn-ghost { flex: 0 0 92px; height: 48px; font-size: 15px; }
 .form-actions-row .btn-primary { flex: 1; }
 
 /* ============ 详情 ============ */
@@ -1317,3 +1317,40 @@ button.score { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001s !important; transition-duration: .001s !important; }
 }
+
+/* ============ 顶部浅暖底 + 品牌名高亮 + 线稿小锅（仅三个主页面，零增高） ============ */
+#screen-list .hdr, #screen-wish .hdr, #screen-settings .hdr { position: relative; }
+#screen-list .hdr::before, #screen-wish .hdr::before, #screen-settings .hdr::before {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 120px;
+  background:
+    radial-gradient(120% 90% at 8% 0%, #fdf0e0 0%, #fdf4ea 46%, rgba(253, 244, 234, 0) 78%),
+    linear-gradient(180deg, #fdf5ec 0%, rgba(253, 245, 236, 0) 92%);
+  border-radius: 0 0 26px 26px;
+  pointer-events: none;
+  z-index: 0;
+}
+#screen-list .hdr > *, #screen-wish .hdr > *, #screen-settings .hdr > * { position: relative; z-index: 1; }
+#screen-list .brand, #screen-wish .brand, #screen-settings .brand {
+  border-radius: 999px;
+  background: rgba(250, 232, 212, .85);
+  box-shadow: 0 0 0 4px rgba(250, 232, 212, .85);
+}
+#screen-list .brand-mark, #screen-wish .brand-mark, #screen-settings .brand-mark { background: #f8dfc6; }
+.brand-doodle { width: 30px; height: 20px; margin-left: 4px; flex: 0 0 auto; display: block; opacity: .95; }
+
+/* ============ 1px 渐变描边：美食卡片与想吃卡片（内部仍为白底） ============ */
+.card, .wish {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, #f5dbc2 0%, #f6e0c9 18%, #e4ecee 48%, #e2ebe1 72%, #f4dfc9 100%) border-box;
+  -webkit-background-clip: padding-box, border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* 加固：插画不得挤掉品牌名（即使样式表未就绪也不会截断成省略号） */
+.brand-name { flex: 0 0 auto; white-space: nowrap; }
+.brand-doodle { flex: 0 0 auto; width: 30px; height: 20px; }
