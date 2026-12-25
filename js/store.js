@@ -191,11 +191,20 @@
   function docToRecord(doc) {
     return {
       id: doc._id,
+      // 老数据没有 type 字段，一律当作正式记录
+      type: doc.type === 'wish' ? 'wish' : 'record',
+      wishDone: !!doc.wishDone,
+      // 想吃口令的哈希标记；菜品记录为空
+      owner: doc.owner || '',
+      // 自填作者标记，未填为空
+      author: doc.author || '',
       name: doc.name,
       link: doc.link || '',
       note: doc.note || '',
       points: doc.points || '',
-      rating: doc.rating || 'mid',
+      category: doc.category || '',
+      timeSpent: doc.timeSpent || '',
+      rating: doc.rating || null,
       date: doc.date,
       photoFileId: doc.photoFileId || null,
       photoData: doc.photoData || null,
@@ -248,7 +257,7 @@
       });
     }
     Store.mode = 'local';
-    Store.modeReason = '没有开启云同步，记录只保存在这台设备的浏览器里';
+    Store.modeReason = '没有开启云同步，记录只保存在当前设备的浏览器里';
     return Promise.resolve('local');
   };
 
@@ -262,11 +271,18 @@
     if (Store.mode === 'cloud') {
       var doc = {
         room: room,
+        type: data.type === 'wish' ? 'wish' : 'record',
+        wishDone: !!data.wishDone,
+        owner: data.owner || '',
+        author: data.author || '',
         name: data.name,
         link: data.link || '',
         note: data.note || '',
         points: data.points || '',
-        rating: data.rating || 'mid',
+        category: data.category || '',
+        timeSpent: data.timeSpent || '',
+        // 未打分时存 null（第 5 点：打分从新建表单移到饭后打分）
+        rating: ['good', 'mid', 'bad'].indexOf(data.rating) >= 0 ? data.rating : null,
         date: data.date,
         photoFileId: data.photoFileId || null,
         photoData: data.photoData || null,

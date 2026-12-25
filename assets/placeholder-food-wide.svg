@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" width="480" height="270" role="img" aria-label="默认菜品占位图">
+  <title>默认菜品占位图（16:9 宽幅，用于详情页主视觉封面）</title>
+  <defs>
+    <filter id="ph-shadow" x="-60%" y="-300%" width="220%" height="700%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="480" height="270" fill="#fffdfb"/>
+
+  <!-- 轻投影 -->
+  <ellipse cx="240.0" cy="215.8" rx="65.1" ry="7.1"
+           fill="#1f2328" opacity=".08" filter="url(#ph-shadow)"/>
+
+  <!-- 热气 -->
+  <g fill="none" stroke="#c6ced6" stroke-width="3" stroke-linecap="round">
+    <path d="M216.75 86.26 C204.97 72.62 227.29 62.70 215.51 47.82"/>
+    <path d="M261.70 86.26 C249.92 72.62 272.24 62.70 260.46 47.82"/>
+  </g>
+
+  <!-- 碗里的食物堆 -->
+  <path d="M160.95 152.60 C159.09 124.70 179.24 107.96 199.70 111.68 C207.45 100.52 227.60 97.42 237.52 105.79 C249.30 96.80 270.38 100.83 278.13 111.99 C299.52 108.58 320.60 122.84 319.05 152.60 Z" fill="#ffe8d5" stroke="#9ba4ae" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- 碗身 + 碗口前缘 -->
+  <path d="M151.65 143.30 C152.89 181.74 168.08 209.64 202.80 209.64 H277.20 C311.92 209.64 327.11 181.74 328.35 143.30 Q240.00 173.68 151.65 143.30 Z" fill="#ffffff" stroke="#9ba4ae" stroke-width="1.5"
+        stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- 暖橙点缀 -->
+  <circle cx="269.14" cy="123.46" r="9.61" fill="#ff7a45"/>
+  <circle cx="210.86" cy="128.42" r="4.65" fill="#ffb18a"/>
+</svg>

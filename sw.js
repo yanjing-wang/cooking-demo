@@ -1,5 +1,5 @@
-/* 做菜复盘 PWA Service Worker：缓存应用外壳，断网时仍能打开页面 */
-var CACHE_NAME = 'cooking-review-v3';
+/* 咕嘟小厨房 PWA Service Worker：缓存应用外壳，断网时仍能打开页面 */
+var CACHE_NAME = 'cooking-review-v13';
 var SHELL = [
   './',
   './index.html',
@@ -8,7 +8,8 @@ var SHELL = [
   './js/store.js',
   './js/app.js',
   './manifest.webmanifest',
-  './assets/zpix.woff2',
+  './assets/placeholder-food.svg',
+  './assets/placeholder-food-wide.svg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'

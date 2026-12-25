@@ -6,7 +6,7 @@
  * 云端初始化/鉴权失败时会明确提示并回退本地模式，不静默失败。
  */
 window.APP_CONFIG = {
-  appName: '做菜复盘',
+  appName: '咕嘟小厨房',
   version: '1.0.0',
 
   // 云服务到期日（手写维护，前端无法读取云端真实到期日；留空则不显示提醒）
@@ -17,8 +17,8 @@ window.APP_CONFIG = {
     appEnvId: 'cooking-demo-d3gex0xvvdbd5491d',
     // 云数据库集合名（需在 CloudBase 控制台手动创建）
     collection: 'cooking_records',
-    // 云存储中存放照片的目录
-    photoPath: 'cooking-photos',
+    // 云存储中存放照片的目录。PG 版环境的 cloudPath 第一段必须是桶名，故写作「桶名/目录」
+    photoPath: 'default/cooking-photos',
     // Web SDK，仅在填写 appEnvId 后才会加载（PostgreSQL 版环境需 3.x）
     sdkUrl: 'https://static.cloudbase.net/cloudbase-js-sdk/3.11.4/cloudbase.full.js'
   },
