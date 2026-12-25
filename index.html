@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>做菜复盘 · 奶油毛线小厨房</title>
+  <title>咕嘟小厨房 · 把好吃的记下来</title>
   <meta name="description" content="做饭时用手机输入法语音记关键点，下次照着成功的那次再做一遍。">
-  <meta name="theme-color" content="#FBF1DE">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="做菜记">
+  <meta name="apple-mobile-web-app-title" content="咕嘟小厨房">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -36,7 +36,7 @@
   <section class="screen boot active" id="screen-boot">
     <div class="boot-inner">
       <div class="boot-yarn" id="boot-yarn" aria-hidden="true"></div>
-      <p class="boot-tip">正在打开小厨房…</p>
+      <p class="boot-tip">正在打开咕嘟小厨房…</p>
     </div>
   </section>
 
@@ -44,10 +44,12 @@
   <section class="screen gate" id="screen-gate">
     <div class="gate-wrap">
       <div class="gate-hero">
-        <div class="gate-art" id="gate-art" aria-hidden="true"></div>
-        <div class="tag"><i></i>MY KITCHEN BOOK</div>
-        <h1>做菜复盘<em>小厨房</em></h1>
-        <p>做饭时随手记，下次照着成功的那次再做一遍。<br>和家人用同一个房间码，记录自动同步。</p>
+        <div class="brand">
+          <span class="brand-mark">食</span>
+          <span class="brand-name">咕嘟小厨房</span>
+        </div>
+        <h1>把好吃的记下来</h1>
+        <p>做饭时随手记两笔，好吃的那次，下次原样再来。<br>和家人共用一间小厨房，好菜自动凑一桌。</p>
       </div>
 
       <div class="gate-card">
@@ -69,37 +71,39 @@
   <!-- 列表 -->
   <section class="screen screen-list" id="screen-list">
     <header class="hdr">
-      <div class="patch"></div>
-      <div class="hdr-inner">
-        <div class="hi">
-          <span>MY KITCHEN BOOK</span>
-          <button class="mode-chip" id="mode-chip" type="button">本地演示</button>
+      <div class="hdr-top">
+        <div class="brand">
+          <span class="brand-mark">食</span>
+          <span class="brand-name">咕嘟小厨房</span>
         </div>
-        <h2>今天做什么菜？</h2>
-        <div class="cnt" id="list-count">0 道菜 · 成功 0 次</div>
+        <button class="mode-chip" id="mode-chip" type="button">本地演示</button>
       </div>
-      <div class="avatar" id="avatar" role="img" aria-label="毛线球头像"></div>
+      <h1>今天做什么菜？</h1>
+      <div class="cnt" id="list-count">0 道菜 · 成功 0 次</div>
+
+      <div class="search-row">
+        <div class="search">
+          <span class="search-ic" id="ic-search"></span>
+          <input id="search-input" type="search" inputmode="search"
+                 placeholder="搜索菜名 / 做法" autocomplete="off" aria-label="搜索菜名">
+          <button class="icon-btn search-clear" id="search-clear" type="button" aria-label="清空搜索" hidden></button>
+        </div>
+        <button class="filter-btn" id="filter-btn" type="button" aria-label="筛选">
+          <span class="filter-ic" id="ic-filter"></span>
+          <span>筛选</span>
+          <span class="fb-badge" id="filter-badge" hidden>0</span>
+        </button>
+        <button class="add" id="fab" type="button" aria-label="新建记录">
+          <span id="ic-plus"></span>
+        </button>
+      </div>
+
+      <div class="chips-row" id="filter-chips" hidden></div>
     </header>
-
-    <div class="search">
-      <span class="search-ic" id="ic-search"></span>
-      <input id="search-input" type="search" inputmode="search"
-             placeholder="搜菜名，比如「番茄炒蛋」" autocomplete="off" aria-label="搜索菜名">
-      <button class="icon-btn search-clear" id="search-clear" type="button" aria-label="清空搜索" hidden></button>
-    </div>
-
-    <div class="chips" id="rating-chips" role="group" aria-label="评分筛选"></div>
-
-    <div class="chips chips-time" role="group" aria-label="时间筛选">
-      <button class="chip chip-sm on" data-time="all" type="button">全部时间</button>
-      <button class="chip chip-sm" data-time="7" type="button">近 7 天</button>
-      <button class="chip chip-sm" data-time="30" type="button">近 30 天</button>
-      <span class="sort-note" id="sort-note">按日期</span>
-    </div>
 
     <div class="sec">
       <div class="l" id="section-title">最近的菜</div>
-      <div class="r" id="sec-count"></div>
+      <div class="r"><span id="sort-note">按日期</span><span id="sec-count"></span></div>
     </div>
 
     <div class="list" id="record-list"></div>
@@ -107,22 +111,90 @@
     <div class="empty" id="empty-state" hidden>
       <div class="empty-art" id="empty-art" aria-hidden="true"></div>
       <div class="empty-title" id="empty-title">还没有记录</div>
-      <div class="empty-sub" id="empty-sub">点右下角 + 开始记第一道菜</div>
+      <div class="empty-sub" id="empty-sub">点右上角 + 开始记第一道菜</div>
+    </div>
+  </section>
+
+  <!-- 想吃 -->
+  <section class="screen" id="screen-wish">
+    <header class="hdr">
+      <div class="hdr-top">
+        <div class="brand">
+          <span class="brand-mark">食</span>
+          <span class="brand-name">咕嘟小厨房</span>
+        </div>
+        <button class="id-chip" id="wish-id" type="button" aria-label="我的想吃口令">
+          <span class="id-chip-ic" id="ic-wish-id"></span>
+          <span id="wish-id-text">我的想吃</span>
+        </button>
+      </div>
+      <div class="h-row">
+        <h1>想吃</h1>
+        <button class="btn-sm" id="wish-add" type="button">
+          <span class="btn-sm-ic" id="ic-wish-plus"></span>存一道
+        </button>
+      </div>
+      <p class="lede">刷到就存下来，有空再做；点「去做」转成正式记录</p>
+      <p class="lede-sub" id="wish-owner-note">只有你自己的想吃清单，菜品记录仍和家人共享</p>
+      <div class="hdr-note-row"><span id="wish-count">0 道待做</span></div>
+    </header>
+
+    <div class="sec" id="wish-sec">
+      <div class="l">待做</div>
+      <div class="r"><span>按存入时间</span></div>
     </div>
 
-    <nav class="nav" aria-label="底部导航">
-      <button class="nav-it on" id="nav-home" type="button">
-        <span class="nav-ic" id="ic-home"></span><span>首页</span>
-      </button>
-      <span class="nav-gap" aria-hidden="true"></span>
-      <button class="nav-it" id="nav-me" type="button">
-        <span class="nav-ic" id="ic-user"></span><span>我的</span>
-      </button>
-      <button class="fab" id="fab" type="button" aria-label="新建记录">
-        <span id="ic-plus"></span>
-      </button>
-      <div class="homebar" aria-hidden="true"></div>
-    </nav>
+    <div class="wish-list" id="wish-list"></div>
+
+    <div class="wish-empty" id="wish-empty" hidden>
+      <div class="wish-empty-ic" id="ic-wish-empty" aria-hidden="true"></div>
+      <h3>刷到想做的，先存这里</h3>
+      <p>只记菜名、分类和链接，不用现在写做法。</p>
+      <button class="btn btn-primary" id="wish-empty-add" type="button">存一道想吃</button>
+    </div>
+  </section>
+
+  <!-- 新建 / 编辑想吃 -->
+  <section class="screen" id="screen-wish-form">
+    <header class="page-head">
+      <button class="icon-btn back" id="wish-form-back" type="button" aria-label="返回"></button>
+      <h2>存一道想吃</h2>
+      <span class="page-head-right"></span>
+    </header>
+
+    <div class="form-body">
+      <div class="field">
+        <label class="field-label" for="w-name">菜名 <b>必填</b></label>
+        <input id="w-name" class="input" maxlength="30" placeholder="比如 蒜蓉粉丝扇贝" autocomplete="off">
+        <div class="field-foot">
+          <span class="err" id="w-name-err"></span>
+          <span class="counter" id="w-name-count">0/30</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">分类 <span>选填，默认其他</span></span>
+        <div class="cat-pick" id="w-category" role="group" aria-label="菜品分类"></div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="w-link">来源链接 <span>选填</span></label>
+        <input id="w-link" class="input" inputmode="url" placeholder="粘贴抖音 / 视频号链接" autocomplete="off">
+        <div class="field-foot"><span class="err" id="w-link-err"></span></div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="w-note">备注 <span>选填</span></label>
+        <input id="w-note" class="input" maxlength="50" placeholder="比如 看评论说要先泡粉丝" autocomplete="off">
+      </div>
+
+      <p class="hint">存下来只是「想做」，不计入统计和评分；真的做完再点「去做」补齐做法。</p>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary btn-block" id="btn-save-wish" type="button">加入想吃</button>
+      <button class="btn btn-danger-ghost btn-block" id="btn-delete-wish" type="button" hidden>删除这条想吃</button>
+    </div>
   </section>
 
   <!-- 新增 / 编辑 -->
@@ -136,7 +208,12 @@
     <div class="form-body">
       <div class="field">
         <label class="field-label" for="f-name">菜名 <b>必填</b></label>
-        <input id="f-name" class="input" maxlength="30" placeholder="比如 番茄炒蛋" autocomplete="off">
+        <div class="input-voice">
+          <input id="f-name" class="input" maxlength="30" placeholder="比如 番茄炒蛋" autocomplete="off">
+          <button class="mic" data-voice="f-name" type="button" aria-label="语音输入菜名" title="语音输入">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.6 11a6.4 6.4 0 0012.8 0M12 17.4V21"/></svg>
+          </button>
+        </div>
         <div class="field-foot">
           <span class="err" id="f-name-err"></span>
           <span class="counter" id="f-name-count">0/30</span>
@@ -144,43 +221,42 @@
       </div>
 
       <div class="field">
-        <label class="field-label" for="f-link">来源链接 <span>选填</span></label>
-        <input id="f-link" class="input" inputmode="url" placeholder="抖音 / 视频号链接，留空也可以" autocomplete="off">
-        <div class="field-foot"><span class="err" id="f-link-err"></span></div>
+        <span class="field-label">分类 <span>选填，默认其他</span></span>
+        <div class="cat-pick" id="f-category" role="group" aria-label="菜品分类"></div>
       </div>
 
       <div class="field">
-        <label class="field-label" for="f-note">来源备注 <span>选填</span></label>
-        <input id="f-note" class="input" maxlength="50" placeholder="比如 抖音@小厨娘" autocomplete="off">
-        <div class="field-foot">
-          <span class="hint-sm">视频号打不开也没关系，备注写清来源就好</span>
-          <span class="counter" id="f-note-count">0/50</span>
+        <span class="field-label">用时 <span>选填，再点一次可取消</span></span>
+        <div class="cell-grid g2" id="f-time" role="group" aria-label="做这道菜的用时"></div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="f-points">做法
+          <span class="voice-hint"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.6 11a6.4 6.4 0 0012.8 0M12 17.4V21"/></svg>可语音</span>
+        </label>
+        <div class="input-voice textarea-voice">
+          <textarea id="f-points" class="input textarea" maxlength="1000" rows="5"
+                    placeholder="一行一步，比如：&#10;牛腩冷水下锅焯 3 分钟&#10;番茄分两次下锅&#10;小火炖 40 分钟"></textarea>
+          <button class="mic" data-voice="f-points" data-multiline="1" type="button" aria-label="语音输入做法" title="语音输入">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5.6 11a6.4 6.4 0 0012.8 0M12 17.4V21"/></svg>
+          </button>
         </div>
-      </div>
-
-      <div class="field">
-        <label class="field-label" for="f-points">关键点 <span>用输入法语音转文字</span></label>
-        <textarea id="f-points" class="input textarea" maxlength="1000" rows="5"
-                  placeholder="盐少放半勺；中火 5 分钟；下次番茄多炒出汁……"></textarea>
         <div class="field-foot">
-          <span class="hint-sm">换行会保留，下次照着做</span>
+          <span class="hint-sm">每行一步，保存后按 1、2、3 展示，空行忽略</span>
           <span class="counter" id="f-points-count">0/1000</span>
         </div>
       </div>
 
       <div class="field">
-        <span class="field-label">这次做得怎么样</span>
-        <div class="rating-pick" id="rating-pick" role="group" aria-label="评分">
-          <button class="rp rp-good" data-rating="good" type="button"><i></i>成功</button>
-          <button class="rp rp-mid on" data-rating="mid" type="button"><i></i>一般</button>
-          <button class="rp rp-bad" data-rating="bad" type="button"><i></i>翻车</button>
-        </div>
-        <p class="hint-sm" id="rating-hint">还没定就先留「一般」，做完再改。</p>
+        <label class="field-label" for="f-link">来源链接 <span>选填，帮你回忆视频路径</span></label>
+        <input id="f-link" class="input" inputmode="url" placeholder="粘贴抖音 / 视频号链接，留空也可以" autocomplete="off">
+        <div class="field-foot"><span class="err" id="f-link-err"></span></div>
       </div>
 
       <div class="field">
         <label class="field-label" for="f-date">日期</label>
         <input id="f-date" class="input input-date" type="date">
+        <div class="field-foot"><span class="hint-sm">吃完想起打分也没关系，列表里随时可以补上</span></div>
       </div>
 
       <div class="field">
@@ -207,17 +283,61 @@
     <div class="detail-body" id="detail-body"></div>
   </section>
 
-  <!-- 我的 / 设置 -->
+  <!-- 我的 -->
   <section class="screen" id="screen-settings">
-    <header class="page-head">
-      <button class="icon-btn back" id="settings-back" type="button" aria-label="返回"></button>
-      <h2>房间与备份</h2>
-      <span class="page-head-right"></span>
+    <header class="hdr">
+      <div class="hdr-top">
+        <div class="brand">
+          <span class="brand-mark">食</span>
+          <span class="brand-name">咕嘟小厨房</span>
+        </div>
+        <span class="hdr-note" id="mine-date"></span>
+      </div>
+      <h1>我的</h1>
+      <p class="lede">家里人一起用同一个房间</p>
     </header>
     <div class="settings-body" id="settings-body"></div>
     <input type="file" id="file-import" accept="application/json,.json" hidden>
   </section>
 
+  <!-- 统计 -->
+  <section class="screen" id="screen-stats">
+    <header class="page-head">
+      <button class="icon-btn back" id="stats-back" type="button" aria-label="返回"></button>
+      <h2>统计</h2>
+      <span class="page-head-right" id="stats-period">本月</span>
+    </header>
+    <div class="stat-wrap" id="stats-body"></div>
+  </section>
+
+</div>
+
+<nav class="nav" id="nav" aria-label="底部导航" hidden>
+  <button class="nav-it on" id="nav-home" type="button">
+    <span class="nav-ic" id="ic-home"></span><span>美食</span>
+  </button>
+  <button class="nav-it" id="nav-wish" type="button">
+    <span class="nav-ic" id="ic-wish"></span><span>想吃</span>
+  </button>
+  <button class="nav-it" id="nav-me" type="button">
+    <span class="nav-ic" id="ic-user"></span><span>我的</span>
+  </button>
+</nav>
+
+<div class="modal" id="code-modal" hidden>
+  <div class="modal-mask" id="code-mask"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="code-title">
+    <div class="modal-title" id="code-title">设置想吃口令</div>
+    <div class="modal-text" id="code-text"></div>
+    <input id="code-input" class="input input-code-sm" inputmode="numeric" maxlength="6"
+           placeholder="4–6 位数字" autocomplete="off" aria-label="想吃口令">
+    <div class="err" id="code-err"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="code-cancel" type="button">取消</button>
+      <button class="btn btn-primary" id="code-ok" type="button">保存口令</button>
+    </div>
+    <p class="hint-sm" id="code-note">口令只记在当前设备上，忘记只能换新口令，旧清单看不到。</p>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -230,6 +350,45 @@
     <div class="modal-actions">
       <button class="btn btn-ghost" id="modal-cancel" type="button">先不删</button>
       <button class="btn btn-danger" id="modal-ok" type="button">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="score-sheet" hidden>
+  <div class="sheet-mask" id="score-mask"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="score-title">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-title" id="score-title">这次做得怎么样？</div>
+    <p class="sheet-sub" id="score-sub">吃完再打分，列表和详情里随时能补。</p>
+    <div class="rating-pick" id="score-pick" role="group" aria-label="饭后打分">
+      <button class="rp rp-good" data-score="good" type="button">成功</button>
+      <button class="rp rp-mid" data-score="mid" type="button">一般</button>
+      <button class="rp rp-bad" data-score="bad" type="button">翻车</button>
+    </div>
+    <button class="btn btn-ghost btn-block" id="score-cancel" type="button">先不打分</button>
+  </div>
+</div>
+
+<div class="sheet filter-sheet" id="filter-sheet" hidden>
+  <div class="sheet-mask" id="filter-mask"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="filter-title">
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="filter-title">筛选</h2>
+      <button class="sheet-close" id="filter-close" type="button" aria-label="关闭">×</button>
+    </div>
+
+    <div class="f-label"><span>分类</span><i>单选</i></div>
+    <div class="pill-wrap" id="flt-cat" role="group" aria-label="按分类筛选"></div>
+
+    <div class="f-label"><span>打分</span><i>单选</i></div>
+    <div class="cell-grid g4" id="flt-rating" role="group" aria-label="按打分筛选"></div>
+
+    <div class="f-label"><span>用时</span><i>单选</i></div>
+    <div class="cell-grid g2" id="flt-time" role="group" aria-label="按用时筛选"></div>
+
+    <div class="sheet-foot">
+      <button class="btn-primary" id="flt-apply" type="button">查看 0 条</button>
     </div>
   </div>
 </div>
