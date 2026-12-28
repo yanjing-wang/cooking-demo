@@ -1,0 +1,24 @@
+{
+  "total": 7,
+  "records": 5,
+  "wishes": 2,
+  "wishesDone": 2,
+  "withPhoto": 4,
+  "rooms": [
+    "737350"
+  ],
+  "ratings": {
+    "good": 4,
+    "none": 2,
+    "bad": 1
+  },
+  "categories": {
+    "鱼虾": 2,
+    "零食": 1,
+    "其他": 1,
+    "炒菜": 3
+  },
+  "valid": true,
+  "unique": true,
+  "photoDownloaded": 4
+}

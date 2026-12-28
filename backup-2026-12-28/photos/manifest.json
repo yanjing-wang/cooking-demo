@@ -1,0 +1,52 @@
+{
+  "envId": "cooking-demo-d3gex0xvvdbd5491d",
+  "bucket": "636f-cooking-demo-d3gex0xvvdbd5491d-1575850160",
+  "photoPath": "default/cooking-photos",
+  "count": 4,
+  "items": [
+    {
+      "recordId": "rmy36b53ilmooj",
+      "name": "薯片",
+      "room": "737350",
+      "fileID": "cloud://cooking-demo-d3gex0xvvdbd5491d.636f-cooking-demo-d3gex0xvvdbd5491d-1575850160/default/cooking-photos/737350/photo-1798214205583-62i80.jpg",
+      "localPath": "photos/737350/photo-1798214205583-62i80.jpg",
+      "bytes": 158586,
+      "sha256": "d5f37984f5b93294d0073d920068622f51878d353bcd59f204017ad08e2c5722",
+      "downloaded": true,
+      "tempUrl": "https://cooking-demo-d3gex0xvvdbd5491d.storage.tcloudbase.com/default/cooking-photos/737350/photo-1798214205583-62i80.jpg?sign=d56ebf08c61512a0dad2aa6e318b546e&t=1798423602"
+    },
+    {
+      "recordId": "rmy3xkmjgs7naj",
+      "name": "海鲜面家庭版",
+      "room": "737350",
+      "fileID": "cloud://cooking-demo-d3gex0xvvdbd5491d.636f-cooking-demo-d3gex0xvvdbd5491d-1575850160/default/cooking-photos/737350/photo-1798260753479-kraxi.jpg",
+      "localPath": "photos/737350/photo-1798260753479-kraxi.jpg",
+      "bytes": 132871,
+      "sha256": "dc8b0e72f81e50fccd2f565e52121695baf517a65dbc9f9ac5ce25800129c655",
+      "downloaded": true,
+      "tempUrl": "https://cooking-demo-d3gex0xvvdbd5491d.storage.tcloudbase.com/default/cooking-photos/737350/photo-1798260753479-kraxi.jpg?sign=0d780da9cd17f5a889cb9d025e7020e5&t=1798423603"
+    },
+    {
+      "recordId": "rmy48y4ki0s6ac",
+      "name": "蒜薹炒肉",
+      "room": "737350",
+      "fileID": "cloud://cooking-demo-d3gex0xvvdbd5491d.636f-cooking-demo-d3gex0xvvdbd5491d-1575850160/default/cooking-photos/737350/photo-1798284529899-7xjiy.jpg",
+      "localPath": "photos/737350/photo-1798284529899-7xjiy.jpg",
+      "bytes": 238712,
+      "sha256": "e451ea6966ea6bcfdb855ab1a19b8d1bc014a3e64b9fd010944b865f1adff53e",
+      "downloaded": true,
+      "tempUrl": "https://cooking-demo-d3gex0xvvdbd5491d.storage.tcloudbase.com/default/cooking-photos/737350/photo-1798284529899-7xjiy.jpg?sign=f2deec44651c3478d0206c457644d7bd&t=1798423603"
+    },
+    {
+      "recordId": "rmy4957uno1hw1",
+      "name": "腰果虾仁",
+      "room": "737350",
+      "fileID": "cloud://cooking-demo-d3gex0xvvdbd5491d.636f-cooking-demo-d3gex0xvvdbd5491d-1575850160/default/cooking-photos/737350/photo-1798284490092-zpmjw.jpg",
+      "localPath": "photos/737350/photo-1798284490092-zpmjw.jpg",
+      "bytes": 170754,
+      "sha256": "d94b8b22a3b072c8a5c9287fa5897d55ea7d1f902f1f409c1bc3a1fcce1db301",
+      "downloaded": true,
+      "tempUrl": "https://cooking-demo-d3gex0xvvdbd5491d.storage.tcloudbase.com/default/cooking-photos/737350/photo-1798284490092-zpmjw.jpg?sign=74f12c289341f40011ef222aa3442f5f&t=1798423603"
+    }
+  ]
+}
